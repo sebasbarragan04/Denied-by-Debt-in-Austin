@@ -897,16 +897,16 @@ exception, with denials split almost evenly between DTI, credit history,
 and “other.”
 
 The USDA figure stands out, but it should be read carefully. It means
-two out of three *denied* USDA applicants were turned down for DTI, not
-that two out of three USDA applicants are denied. USDA’s overall denial
-rate is actually one of the lowest, at 12.7%. The program is designed
-for low-to-moderate income borrowers and caps household income, so its
-applicants tend to have less room in their budgets, which in turn
-skyrockets their DTI. Since DTI includes the proposed mortgage payment,
-these borrowers aren’t necessarily taking on unusual amounts of debt. In
-a high-cost market like Austin, the new house payment alone can push
-them past the limit. That said, this is based on only 48 denials, so the
-pattern may not be conclusive.
+two out of three *denied* USDA applicants were turned down at least
+partly for DTI, not that two out of three USDA applicants are denied.
+USDA’s overall denial rate is actually one of the lowest, at 12.7%. The
+program is designed for low-to-moderate income borrowers and caps
+household income, so its applicants tend to have less room in their
+budgets, which in turn pushes their DTI higher. Since DTI includes the
+proposed mortgage payment, these borrowers aren’t necessarily taking on
+unusual amounts of debt. In a high-cost market like Austin, the new
+house payment alone can push them past the limit. That said, this is
+based on only 48 denials, so the pattern may not be conclusive.
 
 ### Regression: Which factors are actually able to predict denials?
 
@@ -1012,10 +1012,11 @@ model_df['income_100k'] = model_df['income'] / 100
 model_df['loan_100k'] = model_df['loan_amount'] / 100000
 ```
 
-One category from each group has to be left out to serve as the baseline
-that the others are compared against. I’ll drop 30%–\<36% DTI (the
-bucket with the lowest denial rate), conventional loans, home purchases,
-and primary residences. Finally, `sm.add_constant()` adds the intercept.
+After converting the categories into dummy variables, one category from
+each group has to be left out to serve as the baseline that the others
+are compared against. I’ll drop 30%–\<36% DTI (the bucket with the
+lowest denial rate), conventional loans, home purchases, and primary
+residences. Finally, `sm.add_constant()` adds the intercept.
 
 ``` python
 import statsmodels.api as sm
@@ -1054,7 +1055,7 @@ model.summary2()
 |---------------------|------------------|-------------------|------------|
 | Model:              | Logit            | Method:           | MLE        |
 | Dependent Variable: | denied           | Pseudo R-squared: | 0.262      |
-| Date:               | 2026-11-30 11:28 | AIC:              | 31058.1611 |
+| Date:               | 2026-12-07 06:40 | AIC:              | 31058.1611 |
 | No. Observations:   | 47365            | BIC:              | 31215.9426 |
 | Df Model:           | 17               | Log-Likelihood:   | -15511.    |
 | Df Residuals:       | 47347            | LL-Null:          | -21029.    |
@@ -1115,7 +1116,7 @@ showing the largest effects. This is likely because refinances, and
 cash-out refinances in particular, carry more risk for the lender. A
 cash-out refinance increases the borrower’s debt against the same
 property, and refinance decisions rely heavily on the current appraised
-value rather than a purchase price (which is largely subjective). For
+value, which is largely subjective, rather than a purchase price. For
 investment properties, lenders also look closely at how the borrower
 plans to use the cash and repay the loan.
 
